@@ -1,7 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { DatabaseModule } from './database/database.module';
+import { Company } from './entities/company.entity';
+import { HRInfo } from './entities/hr-info.entity';
+import { JobPosting } from './entities/job-posting.entity';
 
 @Module({
   imports: [
@@ -9,7 +14,8 @@ import { AppService } from './app.service';
       envFilePath: `src/config/environments/${process.env.NODE_ENV}.env`,
       isGlobal: true,
     }),
-    // 其他模块
+    DatabaseModule,
+    TypeOrmModule.forFeature([Company, HRInfo, JobPosting]),
   ],
   controllers: [AppController],
   providers: [AppService],
