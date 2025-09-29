@@ -11,7 +11,7 @@ import { getSQLConfig } from '../config/SQLconfig';
       useFactory: (configService: ConfigService) => ({
         type: 'mysql',
         ...getSQLConfig(configService),
-        synchronize: false,
+        synchronize: true,
         autoLoadEntities: true,
       }),
     }),
